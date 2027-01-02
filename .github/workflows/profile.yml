@@ -28,9 +28,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Save updated activity
         run: |
-          git add assets/activity.svg
+          git add assets/profile/activity.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: プロフィールの活動統計を更新'
+          git commit -m 'chore: refresh profile activity'
           git push

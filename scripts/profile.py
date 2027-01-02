@@ -147,6 +147,6 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path, help="Saved GraphQL JSON response")
     args = parser.parse_args()
     result = render(json.loads(args.input.read_text()) if args.input else fetch())
-    output = ROOT / "assets/activity.svg"
+    output = ROOT / "assets/profile/activity.svg"
     output.parent.mkdir(exist_ok=True)
     output.write_text(result, encoding="utf-8")
