@@ -98,7 +98,7 @@
   <text font-size="58" text-anchor="start" font-weight="700" x="164" y="94" fill="#f6f6f9" font-family="Menlo, Consolas, monospace">kurieus</text>
   <rect x="416" y="89" width="32" height="7" fill="#c499ff" rx="0" />
   <text font-size="27" text-anchor="end" font-weight="400" x="764" y="91" fill="#aaaab6">GitHub</text>
-  <text font-size="44" text-anchor="start" font-weight="700" x="36" y="184" fill="#c499ff" font-family="Menlo, Consolas, monospace">14</text>
+  <text font-size="44" text-anchor="start" font-weight="700" x="36" y="184" fill="#c499ff" font-family="Menlo, Consolas, monospace">15</text>
   <text font-size="27" text-anchor="end" font-weight="400" x="764" y="181" fill="#dedce6">Contributions in the last year</text>
   <rect x="36" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
   <rect x="49.7358" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
@@ -151,16 +151,18 @@
   <rect x="695.321" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
   <rect x="709.057" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
   <rect x="722.792" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
-  <rect x="736.528" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
+  <rect x="736.528" y="297.61538461538464" width="9.73585" height="15.384615384615385" fill="#c499ff" rx="2">
+    <title>2026-12-27 – 2027-01-02: 2</title>
+  </rect>
   <rect x="750.264" y="213.0" width="9.73585" height="100.0" fill="#c499ff" rx="2">
-    <title>2027-01-03 – 2027-01-03: 14</title>
+    <title>2027-01-03 – 2027-01-03: 13</title>
   </rect>
   <text font-size="25" text-anchor="start" font-weight="400" x="36" y="354" fill="#aaaab6">Jan 2026</text>
   <text font-size="25" text-anchor="end" font-weight="400" x="764" y="354" fill="#aaaab6">Jan 2027</text>
   <rect x="36" y="400" width="342" height="148" fill="#17151f" rx="12" />
   <text font-size="27" text-anchor="start" font-weight="400" x="54" y="448" fill="#f6f6f9">Commits</text>
-  <text font-size="36" text-anchor="end" font-weight="400" x="360" y="449" fill="#c499ff">12</text>
-  <text font-size="25" text-anchor="start" font-weight="400" x="54" y="492" fill="#c5c1d1">Own repos 12</text>
+  <text font-size="36" text-anchor="end" font-weight="400" x="360" y="449" fill="#c499ff">13</text>
+  <text font-size="25" text-anchor="start" font-weight="400" x="54" y="492" fill="#c5c1d1">Own repos 13</text>
   <text font-size="25" text-anchor="start" font-weight="400" x="54" y="527" fill="#c5c1d1">Other repos 0</text>
   <rect x="422" y="400" width="342" height="148" fill="#17151f" rx="12" />
   <text font-size="27" text-anchor="start" font-weight="400" x="440" y="448" fill="#f6f6f9">Repositories</text>
@@ -206,12 +208,12 @@
   <rect x="562" y="668" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="562" y="668" width="12" height="21" fill="#c499ff" rx="2" />
   <rect x="579" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="579" y="668" width="7.2" height="21" fill="#c499ff" rx="2" />
+  <rect x="579" y="668" width="12" height="21" fill="#c499ff" rx="2" />
   <rect x="596" y="668" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="613" y="668" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="630" y="668" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="647" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <text font-size="27" text-anchor="end" font-weight="400" x="764" y="688" fill="#f6f6f9">80%</text>
+  <text font-size="27" text-anchor="end" font-weight="400" x="764" y="688" fill="#f6f6f9">82%</text>
   <text font-size="27" text-anchor="start" font-weight="400" x="36" y="742" fill="#f6f6f9">Rust</text>
   <rect x="290" y="722" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="290" y="722" width="12" height="21" fill="#c499ff" rx="2" />
@@ -222,7 +224,6 @@
   <rect x="341" y="722" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="341" y="722" width="12" height="21" fill="#c499ff" rx="2" />
   <rect x="358" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="358" y="722" width="4.8" height="21" fill="#c499ff" rx="2" />
   <rect x="375" y="722" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="392" y="722" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="409" y="722" width="12" height="21" fill="#302a3d" rx="2" />
@@ -240,5 +241,5 @@
   <rect x="613" y="722" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="630" y="722" width="12" height="21" fill="#302a3d" rx="2" />
   <rect x="647" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <text font-size="27" text-anchor="end" font-weight="400" x="764" y="742" fill="#f6f6f9">20%</text>
+  <text font-size="27" text-anchor="end" font-weight="400" x="764" y="742" fill="#f6f6f9">18%</text>
 </svg>
