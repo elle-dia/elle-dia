@@ -42,12 +42,27 @@ def render(payload):
         raise ValueError("More than 100 repositories. Pagination required.")
     activity = user["contributionsCollection"]
     grid = activity["contributionCalendar"]
+    languages = Counter()
+    own = other = 0
+    for entry in activity["commitContributionsByRepository"]:
+        repo = entry["repository"]
+        commits = entry["contributions"]["totalCount"]
+        if repo["owner"]["login"].lower() == "kurieus":
+            own += commits
+        else:
+            other += commits
+        if repo["primaryLanguage"]:
+            languages[repo["primaryLanguage"]["name"]] += commits
+    if own + other != activity["totalCommitContributions"]:
+        raise ValueError("Incomplete repository breakdown for commits")
+    owners = Counter(repo["owner"]["__typename"] for repo in repos["nodes"])
+    height = 406 + max(0, min(len(languages), 4) - 3) * 30
     svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width="800",
-                     height="454", viewBox="0 0 800 454", role="img",
+                     height=str(height), viewBox=f"0 0 800 {height}", role="img",
                      attrib={"font-family": "Arial, Helvetica, sans-serif"})
     ET.SubElement(svg, "title").text = "GitHub activity and public repositories of kurieus"
 
-    def label(x, y, value, size=18, color="#f6f6f9", anchor="start", weight="400"):
+    def label(x, y, value, size=17, color="#f6f6f9", anchor="start", weight="400"):
         node = ET.SubElement(svg, "text", x=str(x), y=str(y), fill=color, attrib={
             "font-size": str(size), "text-anchor": anchor, "font-weight": weight})
         node.text = value
@@ -57,7 +72,7 @@ def render(payload):
         return ET.SubElement(svg, "rect", x=f"{x:g}", y=str(y), width=f"{w:g}",
                              height=str(h), fill=fill, rx=str(radius))
 
-    rect(0, 0, 800, 454, "#0d0e12")
+    rect(0, 0, 800, height, "#0d0e12")
     label(28, 46, "GitHub", 26, weight="700")
     label(772, 46, "@kurieus", color=GRAY, anchor="end")
     count = grid["totalContributions"]
@@ -78,24 +93,17 @@ def render(payload):
                           COLORS[day["contributionLevel"]], 2)
             ET.SubElement(square, "title").text = f"{stamp}: {day['contributionCount']}"
 
-    label(28, 282, "Top languages", 23, weight="700")
-    label(464, 282, "Activity", 23, weight="700")
-    sizes = Counter()
-    total = stars = 0
-    for repo in repos["nodes"]:
-        stars += repo["stargazerCount"]
-        total += repo["languages"]["totalSize"]
-        for edge in repo["languages"]["edges"]:
-            sizes[edge["node"]["name"]] += edge["size"]
-
+    label(28, 277, "Top languages by commit", 21, weight="700")
+    label(456, 277, "Stats", 21, weight="700")
+    total = sum(languages.values())
     if not total:
         label(28, 320, "No language data", color=GRAY)
-    rows = sizes.most_common(4)
+    rows = languages.most_common(4)
     if sum(size for _, size in rows) < total:
         rows = rows[:3]
         rows.append(("Other", total - sum(size for _, size in rows)))
     for index, (name, size) in enumerate(rows):
-        y = 320 + index * 34
+        y = 313 + index * 30
         ratio = size / total
         label(28, y, name if len(name) <= 12 else name[:11] + "…")
         rect(174, y - 12, 156, 10, "#272731", 5)
@@ -103,15 +111,19 @@ def render(payload):
         label(396, y, "<1%" if ratio < 0.01 else f"{ratio:.0%}", color=GRAY, anchor="end")
 
     stats = [
-        ("Commits", activity["totalCommitContributions"]),
-        ("Pull requests", activity["totalPullRequestContributions"]),
-        ("Issues", activity["totalIssueContributions"]),
-        ("Stars", stars),
+        ("Commits", own + other, f"{own:,} own · {other:,} other",
+         "M1 10h5m10 0h5M16 10a5 5 0 1 1-10 0 5 5 0 1 1 10 0"),
+        ("Repositories", len(repos["nodes"]),
+         f"{owners['User']:,} personal · {owners['Organization']:,} organization",
+         "M3 17V2h15v17H5a2 2 0 0 1 0-4h13M7 6v5"),
     ]
-    for index, (title, value) in enumerate(stats):
-        y = 320 + index * 34
-        label(464, y, title)
-        label(772, y, f"{value:,}", anchor="end")
+    for index, (title, value, detail, icon) in enumerate(stats):
+        y = 313 + index * 54
+        ET.SubElement(svg, "path", d=icon, transform=f"translate(455 {y - 16})",
+                      fill="none", stroke=PURPLE, attrib={"stroke-width": "1.7"})
+        label(486, y, title)
+        label(772, y, f"{value:,}", anchor="end", weight="700")
+        label(486, y + 21, detail, 16, GRAY)
     ET.indent(svg)
     return ET.tostring(svg, encoding="unicode") + "\n"
 

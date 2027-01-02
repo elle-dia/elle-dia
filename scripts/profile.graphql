@@ -2,8 +2,13 @@ query {
   user(login: "kurieus") {
     contributionsCollection {
       totalCommitContributions
-      totalPullRequestContributions
-      totalIssueContributions
+      commitContributionsByRepository(maxRepositories: 100) {
+        repository {
+          owner { login }
+          primaryLanguage { name }
+        }
+        contributions { totalCount }
+      }
       contributionCalendar {
         totalContributions
         weeks {
@@ -11,15 +16,9 @@ query {
         }
       }
     }
-    repositories(first: 100, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER) {
+    repositories(first: 100, privacy: PUBLIC, isFork: false, ownerAffiliations: [OWNER, ORGANIZATION_MEMBER]) {
       pageInfo { hasNextPage }
-      nodes {
-        stargazerCount
-        languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
-          totalSize
-          edges { size node { name } }
-        }
-      }
+      nodes { owner { login __typename } }
     }
   }
 }
