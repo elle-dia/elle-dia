@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250">
+  <title>Skills — languages and tools</title>
+  <rect width="800" height="250" fill="#0b0b10"/>
+  <path d="M36 96H764" stroke="#292930"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f6f6f9" font-size="27">
+    <text x="36" y="68" font-size="36">Skills</text>
+    <g font-size="25" fill="#aaaab6">
+      <text x="36" y="150">Languages</text>
+      <text x="36" y="210">Tools</text>
+    </g>
+    <text x="230" y="150">Rust</text>
+    <text x="366" y="150">Python</text>
+    <text x="230" y="210">Cargo</text>
+    <text x="366" y="210">Homebrew</text>
+    <text x="764" y="210" text-anchor="end">GitHub Actions</text>
+  </g>
+</svg>

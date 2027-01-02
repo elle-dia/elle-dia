@@ -67,43 +67,31 @@ def render(payload):
                      attrib={"font-family": "Arial, Helvetica, sans-serif"})
     ET.SubElement(svg, "title").text = "GitHub activity and public repositories of kurieus"
 
-    def label(x, y, value, size=27, color="#f6f6f9", anchor="start", weight="400"):
+    def label(x, y, value, size=27, color="#f6f6f9", anchor="start"):
         node = ET.SubElement(svg, "text", x=str(x), y=str(y), fill=color, attrib={
-            "font-size": str(size), "text-anchor": anchor, "font-weight": weight})
+            "font-size": str(size), "text-anchor": anchor})
         node.text = value
         return node
 
-    def rect(x, y, w, h, fill, radius=0):
+    def rect(x, y, w, h, fill):
         return ET.SubElement(svg, "rect", x=f"{x:g}", y=str(y), width=f"{w:g}",
-                             height=str(h), fill=fill, rx=str(radius))
+                             height=str(h), fill=fill)
 
-    def mono(x, y, text, size, color="#f6f6f9"):
-        label(x, y, text, size, color, weight="700").set("font-family", MONO)
+    def number(x, y, value, size=27):
+        label(x, y, value, size, anchor="end").set("font-family", MONO)
+
+    def bar(x, y, width, ratio, track="#302e39"):
+        rect(x, y, width, 8, track)
+        if ratio:
+            rect(x, y, width * ratio, 8, PURPLE)
 
     rect(0, 0, 800, height, "#0b0b10")
-    # A two-tone pixel cat beside the shell prompt.
-    cat = (
-        "##          ##",
-        "#+#        #+#",
-        "#++########++#",
-        "##############",
-        "###  ####  ###",
-        "###  ####  ###",
-        "######++######",
-        " ####+##+#### ",
-        "  ##########  ",
-    )
-    for y, row in enumerate(cat):
-        for x, cell in enumerate(row):
-            if cell != " ":
-                pixel = rect(36 + 7 * x, 42 + 7 * y, 7, 7, PURPLE if cell == "#" else "#8956bf")
-                pixel.set("shape-rendering", "crispEdges")
-    mono(164, 94, "kurieus", 58)
-    rect(416, 89, 32, 7, PURPLE)
-    label(764, 91, "GitHub", 27, GRAY, "end")
-
-    mono(36, 184, f"{grid['totalContributions']:,}", 44, PURPLE)
-    label(764, 181, "Contributions in the last year", 27, "#dedce6", "end")
+    name = label(36, 91, "kurieus", 60)
+    ET.SubElement(name, "tspan", fill=PURPLE).text = "_"
+    rect(36, 124, 728, 1, "#292930")
+    label(36, 184, "Contributions in the last year")
+    number(764, 184, f"{grid['totalContributions']:,}", 38)
+    rect(36, 313, 728, 1, "#393643")
     weeks = [week["contributionDays"] for week in grid["weeks"]]
     counts = [sum(day["contributionCount"] for day in days) for days in weeks]
     peak = max(counts, default=0)
@@ -112,10 +100,8 @@ def render(payload):
         x = 36 + i * pitch
         if count:
             h = max(9, 100 * count / peak)
-            column = rect(x, 313 - h, pitch - 4, h, PURPLE, 2)
+            column = rect(x, 313 - h, pitch - 4, h, PURPLE)
             ET.SubElement(column, "title").text = f"{days[0]['date']} – {days[-1]['date']}: {count}"
-        else:
-            rect(x, 304, pitch - 4, 9, "#393643", 2)
     if weeks:
         for days, x, anchor, index in [(weeks[0], 36, "start", 0), (weeks[-1], 764, "end", -1)]:
             stamp = date.fromisoformat(days[index]["date"])
@@ -127,21 +113,17 @@ def render(payload):
     ]
     for i, (title, first, second) in enumerate(stats):
         x = 36 + 386 * i
-        rect(x, 400, 342, 180, "#17151f", 12)
-        label(x + 18, 448, title)
+        label(x, 442, title, 30)
         total = first[1] + second[1]
-        label(x + 324, 449, f"{total:,}", 36, PURPLE, "end")
-        colors = (PURPLE, "#85829c")
-        rect(x + 18, 471, 306, 12, colors[1] if total else "#393643")
-        if first[1]:
-            rect(x + 18, 471, 306 * first[1] / total, 12, colors[0])
+        number(x + 342, 442, f"{total:,}", 34)
+        bar(x, 467, 342, first[1] / total if total else 0, "#85829c" if total else "#302e39")
         for j, (name, count) in enumerate((first, second)):
-            y = 524 + 35 * j
-            rect(x + 18, y - 16, 14, 14, colors[j])
-            label(x + 44, y, f"{name} {count:,}", 25, "#c5c1d1")
+            y = 521 + 39 * j
+            label(x, y, name, 25, GRAY)
+            number(x + 342, y, f"{count:,}", 25)
     if languages:
-        mono(36, 660, ">", 36, PURPLE)
-        mono(76, 660, "languages", 36)
+        rect(36, 600, 728, 1, "#292930")
+        label(36, 660, "Languages", 36)
         label(764, 660, "by commit", 25, GRAY, "end")
         total = sum(languages.values())
         rows = languages.most_common(4)
@@ -149,16 +131,11 @@ def render(payload):
             rows = rows[:3]
             rows.append(("Other", total - sum(size for _, size in rows)))
         for i, (name, size) in enumerate(rows):
-            y = 720 + 54*i
+            y = 720 + 54 * i
             label(36, y, name if len(name) <= 14 else name[:13] + "…")
             ratio = size / total
-            for tick in range(22):
-                x = 290 + 17*tick
-                rect(x, y - 20, 12, 21, "#302a3d", 2)
-                fraction = min(1, ratio * 22 - tick)
-                if fraction > 0:
-                    rect(x, y - 20, 12 * fraction, 21, PURPLE, 2)
-            label(764, y, "<1%" if ratio < .01 else f"{ratio:.0%}", anchor="end")
+            bar(290, y - 13, 370, ratio)
+            number(764, y, "<1%" if ratio < .01 else f"{ratio:.0%}")
     ET.indent(svg)
     return ET.tostring(svg, encoding="unicode") + "\n"
 
@@ -168,6 +145,6 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path, help="Saved GraphQL JSON response")
     args = parser.parse_args()
     result = render(json.loads(args.input.read_text()) if args.input else fetch())
-    output = ROOT / "assets/terminal/activity.svg"
+    output = ROOT / "assets/overview/activity.svg"
     output.parent.mkdir(exist_ok=True)
     output.write_text(result, encoding="utf-8")

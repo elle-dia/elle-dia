@@ -55,9 +55,10 @@ class ProfileTest(unittest.TestCase):
             {"owner": {"login": "org", "__typename": "Organization"}},
         ]
         panel = ET.fromstring(render(data))
-        labels = list(panel.itertext())
-        for expected in ("Own repos 3", "Other repos 2", "Personal 1", "Organization 1"):
-            self.assertIn(expected, labels)
+        labels = [node.text for node in panel.findall("{*}text")]
+        for name, expected in [("Own repos", "3"), ("Other repos", "2"),
+                               ("Personal", "1"), ("Organization", "1")]:
+            self.assertEqual(labels[labels.index(name) + 1], expected)
 
     def test_weekly_totals_include_partial_weeks_and_skip_empty_weeks(self):
         data = payload()
