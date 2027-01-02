@@ -1,7 +1,8 @@
 import unittest
+from datetime import datetime
 from xml.etree import ElementTree as ET
 
-from scripts.profile import render
+from scripts.profile import render, contribution_window
 
 
 def payload(*commits):
@@ -26,6 +27,17 @@ def payload(*commits):
 
 
 class ProfileTest(unittest.TestCase):
+    def test_year_window_rolls_at_midnight_in_japan(self):
+        for instant, start, end in [
+            ("2027-01-02T14:59:59+00:00", "2026-01-02", "2027-01-02"),
+            ("2027-01-02T15:00:00+00:00", "2026-01-03", "2027-01-03"),
+            ("2024-02-29T00:00:00+09:00", "2023-03-01", "2024-02-29"),
+        ]:
+            with self.subTest(instant=instant):
+                self.assertEqual(contribution_window(datetime.fromisoformat(instant)), {
+                    "from": start + "T15:00:00Z", "to": end + "T14:59:59Z",
+                })
+
     def test_language_share_uses_commits_with_known_primary_languages(self):
         data = payload(("kurieus", "A&B", 10), ("org", "B", 20), ("org", "C", 18),
                        ("other", "A&B", 40), ("kurieus", "D", 7), ("org", "E", 5),

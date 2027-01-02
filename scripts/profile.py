@@ -3,7 +3,7 @@ import argparse
 import json
 import os
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
@@ -14,11 +14,23 @@ GRAY = "#aaaab6"
 TONES = (PURPLE, "#b6b4c2", "#868492", "#605e6e")
 
 
+def contribution_window(now):
+    """Include 365 complete calendar days ending today in Japan."""
+    midnight = now.astimezone(timezone(timedelta(hours=9))).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+    start = midnight - timedelta(days=364)
+    end = midnight + timedelta(days=1) - timedelta(seconds=1)
+    return {key: value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            for key, value in (("from", start), ("to", end))}
+
+
 def fetch():
     query = Path(__file__).with_suffix(".graphql").read_text()
+    variables = contribution_window(datetime.now(timezone.utc))
     request = Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": query}).encode(),
+        data=json.dumps({"query": query, "variables": variables}).encode(),
         headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
                  "Content-Type": "application/json"},
     )

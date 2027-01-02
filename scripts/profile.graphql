@@ -1,6 +1,6 @@
-query {
+query($from: DateTime!, $to: DateTime!) {
   user(login: "kurieus") {
-    contributionsCollection {
+    contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
       commitContributionsByRepository(maxRepositories: 100) {
         repository {
