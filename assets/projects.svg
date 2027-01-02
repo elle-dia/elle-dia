@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 154" width="800" height="154">
+  <title>Projects — codex-roost</title>
+  <rect width="800" height="154" fill="#0d0e12"/>
+  <g font-family="Arial, sans-serif" fill="#f4f4f6">
+    <path d="M29 24h10l4 5h11v15H29Z" fill="none" stroke="currentColor" color="#f4f4f6" stroke-width="2" stroke-linejoin="round"/>
+    <text x="68" y="44" font-size="26" font-weight="bold">Projects</text>
+    <g fill="#c499ff">
+      <path d="M30 72l8 7-8 7m12 0h10M204 85l13-13m-11 0h11v11" fill="none" stroke="#c499ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="68" y="87" font-size="22" font-weight="bold">codex-roost</text>
+    </g>
+    <text x="772" y="87" text-anchor="end" font-size="18" fill="#aaaab6">CLI</text>
+    <text x="68" y="121" font-size="18" fill="#c4c4cf">Switch Codex accounts, compare usage limits and resume sessions.</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+query {
+  user(login: "kurieus") {
+    contributionsCollection {
+      totalCommitContributions
+      totalPullRequestContributions
+      totalIssueContributions
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays { date weekday contributionCount contributionLevel }
+        }
+      }
+    }
+    repositories(first: 100, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER) {
+      pageInfo { hasNextPage }
+      nodes {
+        stargazerCount
+        languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
+          totalSize
+          edges { size node { name } }
+        }
+      }
+    }
+  }
+}
