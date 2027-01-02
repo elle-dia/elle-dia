@@ -68,7 +68,7 @@ class ProfileTest(unittest.TestCase):
             for day, count in week
         ]} for week in [[(3, 2)], [(4, 0)], [(11, 1), (12, 3)]]]
         panel = ET.fromstring(render(data))
-        self.assertNotIn("Top languages by commit", panel.itertext())
+        self.assertNotIn("by commit", panel.itertext())
         columns = panel.findall("{*}rect/{*}title")
         self.assertEqual([node.text for node in columns],
                          ["2026-01-03 – 2026-01-03: 2", "2026-01-11 – 2026-01-12: 4"])
