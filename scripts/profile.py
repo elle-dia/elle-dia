@@ -61,7 +61,7 @@ def render(payload):
     if own + other != activity["totalCommitContributions"]:
         raise ValueError("Incomplete repository breakdown for commits")
     owners = Counter(repo["owner"]["__typename"] for repo in repos["nodes"])
-    height = 660 + 54 * min(4, len(languages)) if languages else 590
+    height = 692 + 54 * min(4, len(languages)) if languages else 622
     svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width="800",
                      height=str(height), viewBox=f"0 0 800 {height}", role="img",
                      attrib={"font-family": "Arial, Helvetica, sans-serif"})
@@ -127,22 +127,29 @@ def render(payload):
     ]
     for i, (title, first, second) in enumerate(stats):
         x = 36 + 386 * i
-        rect(x, 400, 342, 148, "#17151f", 12)
+        rect(x, 400, 342, 180, "#17151f", 12)
         label(x + 18, 448, title)
-        label(x + 324, 449, f"{first[1] + second[1]:,}", 36, PURPLE, "end")
+        total = first[1] + second[1]
+        label(x + 324, 449, f"{total:,}", 36, PURPLE, "end")
+        colors = (PURPLE, "#85829c")
+        rect(x + 18, 471, 306, 12, colors[1] if total else "#393643")
+        if first[1]:
+            rect(x + 18, 471, 306 * first[1] / total, 12, colors[0])
         for j, (name, count) in enumerate((first, second)):
-            label(x + 18, 492 + 35*j, f"{name} {count:,}", 25, "#c5c1d1")
+            y = 524 + 35 * j
+            rect(x + 18, y - 16, 14, 14, colors[j])
+            label(x + 44, y, f"{name} {count:,}", 25, "#c5c1d1")
     if languages:
-        mono(36, 628, ">", 36, PURPLE)
-        mono(76, 628, "languages", 36)
-        label(764, 628, "by commit", 25, GRAY, "end")
+        mono(36, 660, ">", 36, PURPLE)
+        mono(76, 660, "languages", 36)
+        label(764, 660, "by commit", 25, GRAY, "end")
         total = sum(languages.values())
         rows = languages.most_common(4)
         if len(languages) > 4:
             rows = rows[:3]
             rows.append(("Other", total - sum(size for _, size in rows)))
         for i, (name, size) in enumerate(rows):
-            y = 688 + 54*i
+            y = 720 + 54*i
             label(36, y, name if len(name) <= 14 else name[:13] + "…")
             ratio = size / total
             for tick in range(22):

@@ -1,6 +1,6 @@
-<svg font-family="Arial, Helvetica, sans-serif" xmlns="http://www.w3.org/2000/svg" width="800" height="768" viewBox="0 0 800 768" role="img">
+<svg font-family="Arial, Helvetica, sans-serif" xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img">
   <title>GitHub activity and public repositories of kurieus</title>
-  <rect x="0" y="0" width="800" height="768" fill="#0b0b10" rx="0" />
+  <rect x="0" y="0" width="800" height="800" fill="#0b0b10" rx="0" />
   <rect x="36" y="42" width="7" height="7" fill="#c499ff" rx="0" shape-rendering="crispEdges" />
   <rect x="43" y="42" width="7" height="7" fill="#c499ff" rx="0" shape-rendering="crispEdges" />
   <rect x="120" y="42" width="7" height="7" fill="#c499ff" rx="0" shape-rendering="crispEdges" />
@@ -151,95 +151,101 @@
   <rect x="695.321" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
   <rect x="709.057" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
   <rect x="722.792" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
-  <rect x="736.528" y="297.61538461538464" width="9.73585" height="15.384615384615385" fill="#c499ff" rx="2">
-    <title>2026-12-27 – 2027-01-02: 2</title>
-  </rect>
+  <rect x="736.528" y="304" width="9.73585" height="9" fill="#393643" rx="2" />
   <rect x="750.264" y="213.0" width="9.73585" height="100.0" fill="#c499ff" rx="2">
-    <title>2027-01-03 – 2027-01-03: 13</title>
+    <title>2027-01-03 – 2027-01-03: 15</title>
   </rect>
   <text font-size="25" text-anchor="start" font-weight="400" x="36" y="354" fill="#aaaab6">Jan 2026</text>
   <text font-size="25" text-anchor="end" font-weight="400" x="764" y="354" fill="#aaaab6">Jan 2027</text>
-  <rect x="36" y="400" width="342" height="148" fill="#17151f" rx="12" />
+  <rect x="36" y="400" width="342" height="180" fill="#17151f" rx="12" />
   <text font-size="27" text-anchor="start" font-weight="400" x="54" y="448" fill="#f6f6f9">Commits</text>
   <text font-size="36" text-anchor="end" font-weight="400" x="360" y="449" fill="#c499ff">13</text>
-  <text font-size="25" text-anchor="start" font-weight="400" x="54" y="492" fill="#c5c1d1">Own repos 13</text>
-  <text font-size="25" text-anchor="start" font-weight="400" x="54" y="527" fill="#c5c1d1">Other repos 0</text>
-  <rect x="422" y="400" width="342" height="148" fill="#17151f" rx="12" />
+  <rect x="54" y="471" width="306" height="12" fill="#85829c" rx="0" />
+  <rect x="54" y="471" width="306" height="12" fill="#c499ff" rx="0" />
+  <rect x="54" y="508" width="14" height="14" fill="#c499ff" rx="0" />
+  <text font-size="25" text-anchor="start" font-weight="400" x="80" y="524" fill="#c5c1d1">Own repos 13</text>
+  <rect x="54" y="543" width="14" height="14" fill="#85829c" rx="0" />
+  <text font-size="25" text-anchor="start" font-weight="400" x="80" y="559" fill="#c5c1d1">Other repos 0</text>
+  <rect x="422" y="400" width="342" height="180" fill="#17151f" rx="12" />
   <text font-size="27" text-anchor="start" font-weight="400" x="440" y="448" fill="#f6f6f9">Repositories</text>
   <text font-size="36" text-anchor="end" font-weight="400" x="746" y="449" fill="#c499ff">3</text>
-  <text font-size="25" text-anchor="start" font-weight="400" x="440" y="492" fill="#c5c1d1">Personal 3</text>
-  <text font-size="25" text-anchor="start" font-weight="400" x="440" y="527" fill="#c5c1d1">Organization 0</text>
-  <text font-size="36" text-anchor="start" font-weight="700" x="36" y="628" fill="#c499ff" font-family="Menlo, Consolas, monospace">&gt;</text>
-  <text font-size="36" text-anchor="start" font-weight="700" x="76" y="628" fill="#f6f6f9" font-family="Menlo, Consolas, monospace">languages</text>
-  <text font-size="25" text-anchor="end" font-weight="400" x="764" y="628" fill="#aaaab6">by commit</text>
-  <text font-size="27" text-anchor="start" font-weight="400" x="36" y="688" fill="#f6f6f9">Python</text>
-  <rect x="290" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="290" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="307" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="307" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="324" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="324" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="341" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="341" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="358" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="358" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="375" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="375" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="392" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="392" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="409" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="409" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="426" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="426" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="443" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="443" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="460" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="460" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="477" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="477" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="494" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="494" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="511" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="511" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="528" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="528" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="545" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="545" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="562" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="562" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="579" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="579" y="668" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="596" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="613" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="630" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="647" y="668" width="12" height="21" fill="#302a3d" rx="2" />
-  <text font-size="27" text-anchor="end" font-weight="400" x="764" y="688" fill="#f6f6f9">82%</text>
-  <text font-size="27" text-anchor="start" font-weight="400" x="36" y="742" fill="#f6f6f9">Rust</text>
-  <rect x="290" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="290" y="722" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="307" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="307" y="722" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="324" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="324" y="722" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="341" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="341" y="722" width="12" height="21" fill="#c499ff" rx="2" />
-  <rect x="358" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="375" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="392" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="409" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="426" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="443" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="460" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="477" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="494" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="511" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="528" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="545" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="562" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="579" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="596" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="613" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="630" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <rect x="647" y="722" width="12" height="21" fill="#302a3d" rx="2" />
-  <text font-size="27" text-anchor="end" font-weight="400" x="764" y="742" fill="#f6f6f9">18%</text>
+  <rect x="440" y="471" width="306" height="12" fill="#85829c" rx="0" />
+  <rect x="440" y="471" width="306" height="12" fill="#c499ff" rx="0" />
+  <rect x="440" y="508" width="14" height="14" fill="#c499ff" rx="0" />
+  <text font-size="25" text-anchor="start" font-weight="400" x="466" y="524" fill="#c5c1d1">Personal 3</text>
+  <rect x="440" y="543" width="14" height="14" fill="#85829c" rx="0" />
+  <text font-size="25" text-anchor="start" font-weight="400" x="466" y="559" fill="#c5c1d1">Organization 0</text>
+  <text font-size="36" text-anchor="start" font-weight="700" x="36" y="660" fill="#c499ff" font-family="Menlo, Consolas, monospace">&gt;</text>
+  <text font-size="36" text-anchor="start" font-weight="700" x="76" y="660" fill="#f6f6f9" font-family="Menlo, Consolas, monospace">languages</text>
+  <text font-size="25" text-anchor="end" font-weight="400" x="764" y="660" fill="#aaaab6">by commit</text>
+  <text font-size="27" text-anchor="start" font-weight="400" x="36" y="720" fill="#f6f6f9">Python</text>
+  <rect x="290" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="290" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="307" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="307" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="324" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="324" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="341" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="341" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="358" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="358" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="375" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="375" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="392" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="392" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="409" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="409" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="426" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="426" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="443" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="443" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="460" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="460" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="477" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="477" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="494" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="494" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="511" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="511" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="528" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="528" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="545" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="545" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="562" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="562" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="579" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="579" y="700" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="596" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="613" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="630" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="647" y="700" width="12" height="21" fill="#302a3d" rx="2" />
+  <text font-size="27" text-anchor="end" font-weight="400" x="764" y="720" fill="#f6f6f9">82%</text>
+  <text font-size="27" text-anchor="start" font-weight="400" x="36" y="774" fill="#f6f6f9">Rust</text>
+  <rect x="290" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="290" y="754" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="307" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="307" y="754" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="324" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="324" y="754" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="341" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="341" y="754" width="12" height="21" fill="#c499ff" rx="2" />
+  <rect x="358" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="375" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="392" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="409" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="426" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="443" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="460" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="477" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="494" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="511" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="528" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="545" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="562" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="579" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="596" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="613" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="630" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <rect x="647" y="754" width="12" height="21" fill="#302a3d" rx="2" />
+  <text font-size="27" text-anchor="end" font-weight="400" x="764" y="774" fill="#f6f6f9">18%</text>
 </svg>
