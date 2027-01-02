@@ -43,21 +43,23 @@ class ProfileTest(unittest.TestCase):
             {"owner": {"login": "org", "__typename": "Organization"}},
         ]
         panel = ET.fromstring(render(data))
-        self.assertIn("3 own · 2 other", panel.itertext())
-        self.assertIn("1 personal · 1 organization", panel.itertext())
+        labels = list(panel.itertext())
+        for expected in ("Own repos 3", "Other repos 2", "Personal 1", "Organization 1"):
+            self.assertIn(expected, labels)
 
-    def test_partial_first_week_places_saturday_below_sunday(self):
+    def test_weekly_totals_include_partial_weeks_and_skip_empty_weeks(self):
         data = payload()
         grid = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-        grid["weeks"] = [{"contributionDays": [{
-            "date": stamp, "weekday": weekday, "contributionCount": 0,
-            "contributionLevel": "NONE",
-        }]} for stamp, weekday in [("2026-01-03", 6), ("2026-01-04", 0)]]
+        grid["totalContributions"] = 6
+        grid["weeks"] = [{"contributionDays": [
+            {"date": f"2026-01-{day:02}", "contributionCount": count}
+            for day, count in week
+        ]} for week in [[(3, 2)], [(4, 0)], [(11, 1), (12, 3)]]]
         panel = ET.fromstring(render(data))
-        self.assertIn("No language data", panel.itertext())
-        sat, sun = [r for r in panel.findall("{*}rect") if r.find("{*}title") is not None]
-        self.assertLess(float(sat.get("x")), float(sun.get("x")))
-        self.assertGreater(float(sat.get("y")), float(sun.get("y")))
+        self.assertNotIn("Top languages by commit", panel.itertext())
+        columns = panel.findall("{*}rect/{*}title")
+        self.assertEqual([node.text for node in columns],
+                         ["2026-01-03 – 2026-01-03: 2", "2026-01-11 – 2026-01-12: 4"])
 
     def test_partial_api_response_is_not_published(self):
         with self.assertRaises(ValueError):

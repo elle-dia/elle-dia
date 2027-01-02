@@ -1,21 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 244" width="800" height="244">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
   <title>Skills — languages and tools</title>
-  <rect width="800" height="244" fill="#0d0e12"/>
-  <path d="M40 36L30 47l10 11m17-22 10 11-10 11m-4-28-9 34" stroke="#f4f4f6" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <g font-family="Arial, sans-serif" fill="#f4f4f6" font-size="27">
-    <text x="90" y="62" font-size="42" font-weight="bold">Skills</text>
-    <g fill="#aaaab6" font-size="25">
-      <text x="28" y="131">Languages</text>
-      <text x="28" y="194">Tools</text>
-    </g>
-    <text x="210" y="131">Rust</text>
-    <text x="365" y="131">Python</text>
-    <text x="210" y="194">Cargo</text>
-    <text x="365" y="194">Homebrew</text>
-    <text x="580" y="194">GitHub Actions</text>
-  </g>
-  <g fill="#c499ff">
-    <circle cx="190" cy="121" r="5"/><circle cx="345" cy="121" r="5"/>
-    <circle cx="190" cy="184" r="5"/><circle cx="345" cy="184" r="5"/><circle cx="560" cy="184" r="5"/>
+  <rect width="800" height="300" fill="#0b0b10"/>
+  <path d="M30 108H770M30 198H770" stroke="#292930"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#c9c9d1" font-size="27">
+    <text x="30" y="80" font-size="42" font-weight="500" fill="#f1f1f5">Skills</text>
+    <text x="30" y="162" fill="#aaaab6">Languages</text>
+    <text x="30" y="252" fill="#aaaab6">Tools</text>
+    <text x="242" y="162">Rust</text>
+    <text x="376" y="162">Python</text>
+    <text x="242" y="252">Cargo</text>
+    <text x="376" y="252">Homebrew</text>
+    <text x="582" y="252">GitHub Actions</text>
   </g>
 </svg>

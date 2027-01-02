@@ -12,7 +12,7 @@ query {
       contributionCalendar {
         totalContributions
         weeks {
-          contributionDays { date weekday contributionCount contributionLevel }
+          contributionDays { date contributionCount }
         }
       }
     }

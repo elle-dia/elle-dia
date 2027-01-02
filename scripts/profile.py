@@ -1,6 +1,5 @@
 """Render the public GitHub activity panel from GitHub GraphQL data."""
 import argparse
-import calendar
 import json
 import os
 from collections import Counter
@@ -12,13 +11,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 PURPLE = "#c499ff"
 GRAY = "#aaaab6"
-COLORS = {
-    "NONE": "#24242c",
-    "FIRST_QUARTILE": "#50386d",
-    "SECOND_QUARTILE": "#7853a0",
-    "THIRD_QUARTILE": "#a173dc",
-    "FOURTH_QUARTILE": PURPLE,
-}
+TONES = (PURPLE, "#b6b4c2", "#868492", "#605e6e")
 
 
 def fetch():
@@ -56,8 +49,8 @@ def render(payload):
     if own + other != activity["totalCommitContributions"]:
         raise ValueError("Incomplete repository breakdown for commits")
     owners = Counter(repo["owner"]["__typename"] for repo in repos["nodes"])
-    stats_y = 398 + max(1, min(len(languages), 4)) * 46
-    height = stats_y + 155
+    stats_y = 607 + ((min(len(languages), 4) + 1) // 2) * 50 if languages else 426
+    height = stats_y + 335
     svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width="800",
                      height=str(height), viewBox=f"0 0 800 {height}", role="img",
                      attrib={"font-family": "Arial, Helvetica, sans-serif"})
@@ -73,58 +66,78 @@ def render(payload):
         return ET.SubElement(svg, "rect", x=f"{x:g}", y=str(y), width=f"{w:g}",
                              height=str(h), fill=fill, rx=str(radius))
 
-    rect(0, 0, 800, height, "#0d0e12")
-    label(28, 62, "GitHub", 42, weight="700")
-    label(772, 62, "@kurieus", 25, color=GRAY, anchor="end")
-    count = grid["totalContributions"]
-    noun = "contribution" if count == 1 else "contributions"
-    label(28, 116, f"{count:,} {noun} in the last year", 27, weight="600")
+    def rule(y):
+        rect(30, y, 740, 1, "#292930")
 
-    weeks = grid["weeks"]
-    pitch = 746 / max(53, len(weeks))
-    last_label = -50
-    for column, week in enumerate(weeks):
-        x = 28 + column * pitch
-        for day in week["contributionDays"]:
+    def bar(y, values):
+        total = sum(values)
+        x = 30
+        if not total:
+            rect(x, y, 740, 12, "#292930")
+        for value, color in zip(values, TONES):
+            if value:
+                width = 740 * value / total
+                rect(x, y, width, 12, color)
+                x += width
+
+    rect(0, 0, 800, height, "#0b0b10")
+    label(30, 80, "GitHub", 42, "#f1f1f5", weight="500")
+    label(770, 80, "@kurieus", 25, GRAY, "end")
+    rule(108)
+    label(30, 168, "Contributions in the last year", color="#c9c9d1")
+    label(770, 168, f"{grid['totalContributions']:,}", anchor="end")
+
+    weeks = [week["contributionDays"] for week in grid["weeks"]]
+    counts = [sum(day["contributionCount"] for day in days) for days in weeks]
+    peak = max(counts, default=0)
+    pitch = 740 / max(53, len(weeks))
+    rule(310)
+    last_month = -50
+    for i, (days, count) in enumerate(zip(weeks, counts)):
+        x = 30 + i * pitch
+        if count:
+            h = max(2, 115 * count / peak)
+            column = rect(x + 2, 310 - h, pitch - 4, h, PURPLE)
+            ET.SubElement(column, "title").text = f"{days[0]['date']} – {days[-1]['date']}: {count}"
+        for day in days:
             stamp = date.fromisoformat(day["date"])
-            if stamp.day == 1 and x - last_label >= 50 and x <= 721:
-                label(x, 161, calendar.month_abbr[stamp.month], 25, color=GRAY)
-                last_label = x
-            square = rect(x, 178 + 14 * day["weekday"], pitch - 2, 12,
-                          COLORS[day["contributionLevel"]], 2)
-            ET.SubElement(square, "title").text = f"{stamp}: {day['contributionCount']}"
+            if stamp.day == 1 and x - last_month > 40 and x <= 740:
+                label(x, 350, str(stamp.month), 25, GRAY)
+                last_month = x
 
-    label(28, 334, "Top languages by commit", 28, weight="700")
-    label(28, stats_y, "Stats", 28, weight="700")
-    total = sum(languages.values())
-    if not total:
-        label(28, 380, "No language data", color=GRAY)
-    rows = languages.most_common(4)
-    if sum(size for _, size in rows) < total:
-        rows = rows[:3]
-        rows.append(("Other", total - sum(size for _, size in rows)))
-    for index, (name, size) in enumerate(rows):
-        y = 380 + index * 46
-        ratio = size / total
-        label(28, y, name if len(name) <= 12 else name[:11] + "…")
-        rect(277, y - 18, 390, 14, "#272731", 7)
-        rect(277, y - 18, 390 * ratio, 14, PURPLE, 7)
-        label(772, y, "<1%" if ratio < 0.01 else f"{ratio:.0%}", color=GRAY, anchor="end")
+    if languages:
+        rule(380)
+        label(30, 427, "Top languages by commit", color="#c9c9d1")
+        total = sum(languages.values())
+        rows = languages.most_common(4)
+        if len(languages) > 4:
+            rows = rows[:3]
+            rows.append(("Other", total - sum(size for _, size in rows)))
+        bar(455, [size for _, size in rows])
+        for i, (name, size) in enumerate(rows):
+            x, y = 30 + 390 * (i % 2), 526 + 50 * (i // 2)
+            rect(x, y - 17, 16, 16, TONES[i])
+            label(x + 27, y, name if len(name) <= 14 else name[:13] + "…")
+            ratio = size / total
+            label(x + 350, y, "<1%" if ratio < .01 else f"{ratio:.0%}", color=GRAY, anchor="end")
 
+    rule(stats_y - 46)
+    label(30, stats_y, "Stats", color="#c9c9d1")
     stats = [
-        ("Commits", own + other, f"{own:,} own · {other:,} other",
-         "M1 10h5m10 0h5M16 10a5 5 0 1 1-10 0 5 5 0 1 1 10 0"),
-        ("Repositories", len(repos["nodes"]),
-         f"{owners['User']:,} personal · {owners['Organization']:,} organization",
-         "M3 17V2h15v17H5a2 2 0 0 1 0-4h13M7 6v5"),
+        ("Commits", ("Own repos", own), ("Other repos", other)),
+        ("Repositories", ("Personal", owners["User"]), ("Organization", owners["Organization"])),
     ]
-    for index, (title, value, detail, icon) in enumerate(stats):
-        y = stats_y + 60 + index * 66
-        ET.SubElement(svg, "path", d=icon, transform=f"translate(28 {y - 22}) scale(1.3)",
-                      fill="none", stroke=PURPLE, attrib={"stroke-width": "1.7"})
-        label(70, y, title)
-        label(772, y, f"{value:,}", 38, anchor="end", weight="700")
-        label(277, y, detail, 25, GRAY)
+    for i, (title, first, second) in enumerate(stats):
+        y = stats_y + 71 + i * 150
+        if i:
+            rule(y - 53)
+        label(30, y, title, color="#c9c9d1")
+        label(770, y, f"{first[1] + second[1]:,}", 38, anchor="end")
+        bar(y + 23, [first[1], second[1]])
+        for j, (name, count) in enumerate((first, second)):
+            x = 30 + 340 * j
+            rect(x, y + 58, 14, 14, TONES[j])
+            label(x + 25, y + 73, f"{name} {count:,}", 25, "#c9c9d1")
     ET.indent(svg)
     return ET.tostring(svg, encoding="unicode") + "\n"
 
